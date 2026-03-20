@@ -1,0 +1,122 @@
+CREATE TABLE `attachments` (
+	`id` int AUTO_INCREMENT NOT NULL,
+	`contributionId` int NOT NULL,
+	`fileName` varchar(255) NOT NULL,
+	`fileKey` varchar(512) NOT NULL,
+	`fileUrl` text NOT NULL,
+	`mimeType` varchar(100),
+	`fileSize` int,
+	`createdAt` timestamp NOT NULL DEFAULT (now()),
+	CONSTRAINT `attachments_id` PRIMARY KEY(`id`)
+);
+--> statement-breakpoint
+CREATE TABLE `cases` (
+	`id` int AUTO_INCREMENT NOT NULL,
+	`slug` varchar(255) NOT NULL,
+	`title` varchar(500) NOT NULL,
+	`summary` text NOT NULL,
+	`theme` varchar(255) NOT NULL,
+	`context` text NOT NULL,
+	`interpretativePoint` text NOT NULL,
+	`normativeRelation` text NOT NULL,
+	`practicalImpacts` text NOT NULL,
+	`lessonLearned` text NOT NULL,
+	`classification` enum('desafio_interpretativo','boa_pratica','demanda_uniformizacao') NOT NULL,
+	`state` varchar(2),
+	`region` varchar(100),
+	`processType` varchar(255),
+	`published` boolean NOT NULL DEFAULT false,
+	`featured` boolean NOT NULL DEFAULT false,
+	`sourceContributionId` int,
+	`createdAt` timestamp NOT NULL DEFAULT (now()),
+	`updatedAt` timestamp NOT NULL DEFAULT (now()) ON UPDATE CURRENT_TIMESTAMP,
+	`publishedAt` timestamp,
+	CONSTRAINT `cases_id` PRIMARY KEY(`id`),
+	CONSTRAINT `cases_slug_unique` UNIQUE(`slug`)
+);
+--> statement-breakpoint
+CREATE TABLE `contributions` (
+	`id` int AUTO_INCREMENT NOT NULL,
+	`contributorName` varchar(255) NOT NULL,
+	`contributorEmail` varchar(320) NOT NULL,
+	`contributorOrg` varchar(255),
+	`contributorRole` varchar(255),
+	`contributorPhone` varchar(50),
+	`natureType` enum('divergencia_interpretativa','exigencia_incompativel','duvida_recorrente','boa_pratica','fluxo_eficiente','sugestao_uniformizacao','outro') NOT NULL,
+	`state` varchar(2),
+	`region` varchar(100),
+	`processType` varchar(255),
+	`processStage` varchar(255),
+	`mainTheme` varchar(255),
+	`approximateDate` varchar(50),
+	`unitInvolved` text,
+	`description` text NOT NULL,
+	`interpretationAdopted` text,
+	`normativePoint` text,
+	`practicalImpacts` text,
+	`solutionFound` text,
+	`authorizesEditorial` boolean NOT NULL DEFAULT false,
+	`authorizesAnonymized` boolean NOT NULL DEFAULT false,
+	`declaresNoSensitiveData` boolean NOT NULL DEFAULT false,
+	`awarePendingReview` boolean NOT NULL DEFAULT false,
+	`status` enum('pending','under_review','approved','rejected','published') NOT NULL DEFAULT 'pending',
+	`adminNotes` text,
+	`createdAt` timestamp NOT NULL DEFAULT (now()),
+	`updatedAt` timestamp NOT NULL DEFAULT (now()) ON UPDATE CURRENT_TIMESTAMP,
+	CONSTRAINT `contributions_id` PRIMARY KEY(`id`)
+);
+--> statement-breakpoint
+CREATE TABLE `good_practices` (
+	`id` int AUTO_INCREMENT NOT NULL,
+	`slug` varchar(255) NOT NULL,
+	`title` varchar(500) NOT NULL,
+	`summary` text NOT NULL,
+	`description` text NOT NULL,
+	`theme` varchar(255) NOT NULL,
+	`context` text,
+	`results` text,
+	`applicability` text,
+	`state` varchar(2),
+	`region` varchar(100),
+	`published` boolean NOT NULL DEFAULT false,
+	`featured` boolean NOT NULL DEFAULT false,
+	`createdAt` timestamp NOT NULL DEFAULT (now()),
+	`updatedAt` timestamp NOT NULL DEFAULT (now()) ON UPDATE CURRENT_TIMESTAMP,
+	`publishedAt` timestamp,
+	CONSTRAINT `good_practices_id` PRIMARY KEY(`id`),
+	CONSTRAINT `good_practices_slug_unique` UNIQUE(`slug`)
+);
+--> statement-breakpoint
+CREATE TABLE `recurring_themes` (
+	`id` int AUTO_INCREMENT NOT NULL,
+	`slug` varchar(255) NOT NULL,
+	`title` varchar(500) NOT NULL,
+	`description` text NOT NULL,
+	`category` varchar(255),
+	`occurrenceCount` int NOT NULL DEFAULT 0,
+	`published` boolean NOT NULL DEFAULT false,
+	`featured` boolean NOT NULL DEFAULT false,
+	`createdAt` timestamp NOT NULL DEFAULT (now()),
+	`updatedAt` timestamp NOT NULL DEFAULT (now()) ON UPDATE CURRENT_TIMESTAMP,
+	CONSTRAINT `recurring_themes_id` PRIMARY KEY(`id`),
+	CONSTRAINT `recurring_themes_slug_unique` UNIQUE(`slug`)
+);
+--> statement-breakpoint
+CREATE TABLE `reports` (
+	`id` int AUTO_INCREMENT NOT NULL,
+	`slug` varchar(255) NOT NULL,
+	`title` varchar(500) NOT NULL,
+	`summary` text NOT NULL,
+	`content` text NOT NULL,
+	`reportType` enum('periodico','tematico','analitico','consolidado','panorama') NOT NULL,
+	`period` varchar(100),
+	`fileUrl` text,
+	`fileKey` varchar(512),
+	`published` boolean NOT NULL DEFAULT false,
+	`featured` boolean NOT NULL DEFAULT false,
+	`createdAt` timestamp NOT NULL DEFAULT (now()),
+	`updatedAt` timestamp NOT NULL DEFAULT (now()) ON UPDATE CURRENT_TIMESTAMP,
+	`publishedAt` timestamp,
+	CONSTRAINT `reports_id` PRIMARY KEY(`id`),
+	CONSTRAINT `reports_slug_unique` UNIQUE(`slug`)
+);

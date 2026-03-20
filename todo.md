@@ -1,0 +1,64 @@
+# Observatório de Direito Processual da ABAP — TODO
+
+## Banco de Dados
+- [x] Schema: tabela `contributions` (formulário de contribuições)
+- [x] Schema: tabela `cases` (casos publicados)
+- [x] Schema: tabela `good_practices` (boas práticas)
+- [x] Schema: tabela `recurring_themes` (temas recorrentes)
+- [x] Schema: tabela `reports` (relatórios e análises)
+- [x] Schema: tabela `attachments` (arquivos enviados)
+- [x] Migração do banco de dados (pnpm db:push)
+
+## Backend (tRPC)
+- [x] Router: contribuições (submit, list, get, update status)
+- [x] Router: casos publicados (list, get, create, update, delete)
+- [x] Router: boas práticas (list, get, create, update, delete)
+- [x] Router: temas recorrentes (list, get, create, update, delete)
+- [x] Router: relatórios (list, get, create, update, delete)
+- [x] Router: estatísticas/dashboard (contagens, gráficos)
+- [x] Router: busca interna (full-text search)
+- [x] Upload de arquivos via S3
+- [x] Notificação ao admin ao receber nova contribuição
+
+## Design System
+- [x] Paleta de cores ABAP (azul, branco, cinza)
+- [x] Tipografia institucional (Inter/Source Sans)
+- [x] Componente Header com navegação completa
+- [x] Componente Footer com disclaimer estratégico
+- [x] Componente de busca global
+
+## Páginas Públicas
+- [x] Home (banner, blocos institucionais, destaques, CTAs)
+- [x] Sobre o Observatório
+- [x] Enviar Contribuição (formulário estruturado com 6 blocos + upload)
+- [x] Casos e Experiências (listagem com filtros)
+- [x] Detalhe de Caso
+- [x] Boas Práticas (listagem com filtros)
+- [x] Detalhe de Boa Prática
+- [x] Temas Recorrentes (biblioteca temática)
+- [x] Relatórios e Análises
+- [x] Diretrizes de Participação
+- [x] Contato
+- [x] Página de Estatísticas públicas
+
+## Painel Administrativo
+- [x] Layout do painel admin (sidebar)
+- [x] Dashboard admin com métricas
+- [x] Gestão de contribuições recebidas (listar, revisar, aprovar/rejeitar)
+- [x] Curadoria: converter contribuição em caso publicado
+- [x] Gestão de casos publicados (CRUD)
+- [x] Gestão de boas práticas (CRUD)
+- [x] Gestão de temas recorrentes (CRUD)
+- [x] Gestão de relatórios (CRUD)
+- [x] Visualização de gráficos/estatísticas no admin
+
+## Funcionalidades Transversais
+- [x] Sistema de filtros (tema, estado/região, tipo, classificação)
+- [x] Busca interna funcional
+- [x] Disclaimers estratégicos (Home, formulário, rodapé)
+- [x] Design responsivo (mobile-first)
+- [x] SEO básico (meta tags, títulos)
+
+## Testes
+- [x] Testes vitest para routers principais (14 testes passando)
+- [x] Checkpoint final
