@@ -447,6 +447,10 @@ export async function getStatistics() {
   const [
     totalContributions,
     pendingContributions,
+    underReviewContributions,
+    approvedContributions,
+    rejectedContributions,
+    publishedContributions,
     publishedCases,
     publishedGoodPractices,
     publishedThemes,
@@ -457,6 +461,10 @@ export async function getStatistics() {
   ] = await Promise.all([
     db.select({ count: sql<number>`count(*)` }).from(contributions),
     db.select({ count: sql<number>`count(*)` }).from(contributions).where(eq(contributions.status, "pending")),
+    db.select({ count: sql<number>`count(*)` }).from(contributions).where(eq(contributions.status, "under_review")),
+    db.select({ count: sql<number>`count(*)` }).from(contributions).where(eq(contributions.status, "approved")),
+    db.select({ count: sql<number>`count(*)` }).from(contributions).where(eq(contributions.status, "rejected")),
+    db.select({ count: sql<number>`count(*)` }).from(contributions).where(eq(contributions.status, "published")),
     db.select({ count: sql<number>`count(*)` }).from(cases).where(eq(cases.published, true)),
     db.select({ count: sql<number>`count(*)` }).from(goodPractices).where(eq(goodPractices.published, true)),
     db.select({ count: sql<number>`count(*)` }).from(recurringThemes).where(eq(recurringThemes.published, true)),
@@ -480,6 +488,10 @@ export async function getStatistics() {
   return {
     totalContributions: Number(totalContributions[0]?.count ?? 0),
     pendingContributions: Number(pendingContributions[0]?.count ?? 0),
+    underReviewContributions: Number(underReviewContributions[0]?.count ?? 0),
+    approvedContributions: Number(approvedContributions[0]?.count ?? 0),
+    rejectedContributions: Number(rejectedContributions[0]?.count ?? 0),
+    publishedContributions: Number(publishedContributions[0]?.count ?? 0),
     publishedCases: Number(publishedCases[0]?.count ?? 0),
     publishedGoodPractices: Number(publishedGoodPractices[0]?.count ?? 0),
     publishedThemes: Number(publishedThemes[0]?.count ?? 0),

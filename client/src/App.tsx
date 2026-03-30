@@ -17,9 +17,11 @@ import {
   EstatisticasPage,
 } from "./pages/OutrasPages";
 import {
+  AdminContribuicoesPage,
+  AdminContribuicaoDetalhePage,
+} from "./pages/AdminContribuicoes";
+import {
   AdminDashboard,
-  AdminContribuicoes,
-  AdminContribuicaoDetalhe,
   AdminCasos,
   AdminNovoCaso,
   AdminEditarCaso,
@@ -174,8 +176,8 @@ function Router() {
 
       {/* Painel administrativo */}
       <Route path="/admin" component={AdminDashboard} />
-      <Route path="/admin/contribuicoes" component={AdminContribuicoes} />
-      <Route path="/admin/contribuicoes/:id" component={AdminContribuicaoDetalhe} />
+      <Route path="/admin/contribuicoes" component={AdminContribuicoesPage} />
+      <Route path="/admin/contribuicoes/:id" component={AdminContribuicaoDetalhePage} />
       <Route path="/admin/casos" component={AdminCasos} />
       <Route path="/admin/casos/novo" component={AdminNovoCaso} />
       <Route path="/admin/casos/:id/editar" component={AdminEditarCaso} />

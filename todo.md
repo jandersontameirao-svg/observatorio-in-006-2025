@@ -76,3 +76,13 @@
 
 ## Atualização: Notificação por E-mail
 - [x] Enviar e-mail automático para contato@aabap.com.br e presidencia@aabap.com.br a cada nova contribuição recebida
+
+## Seção de Administração de Contribuições
+- [x] Página dedicada /admin/contribuicoes com listagem completa e paginação
+- [x] Filtros por status (pendente, em análise, aprovada, rejeitada), modo (anônima/identificada), natureza, estado e tema
+- [x] Busca textual nas contribuições
+- [x] Visualização detalhada de cada contribuição com todos os campos
+- [x] Ações de curadoria: aprovar, rejeitar, marcar como em análise, adicionar nota interna
+- [x] Indicador visual de contribuições identificadas que aguardam resposta
+- [x] Exportação de dados (CSV)
+- [x] Dashboard de estatísticas de contribuições no painel admin
