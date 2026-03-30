@@ -1,15 +1,17 @@
 import { Link } from "wouter";
 import { Scale, Mail, ExternalLink } from "lucide-react";
 
+const ABAP_LOGO = "https://d2xsxph8kpxj0f.cloudfront.net/310419663028979380/AgMpjhTuzWDgFv5nCDRzHb/abap-logo_fd54d7a7.webp";
+
 export default function Footer() {
   return (
-    <footer className="bg-[oklch(0.17_0.05_252)] text-white">
+    <footer className="bg-[oklch(0.17_0.05_38)] text-white">
       {/* Disclaimer estratégico */}
-      <div className="bg-[oklch(0.22_0.06_252)] border-b border-white/10">
+      <div className="bg-[oklch(0.22_0.06_38)] border-b border-white/10">
         <div className="container py-5">
           <div className="flex gap-3 items-start">
-            <Scale className="w-5 h-5 text-blue-300 mt-0.5 shrink-0" />
-            <p className="text-xs text-blue-100 leading-relaxed">
+            <Scale className="w-5 h-5 text-orange-300 mt-0.5 shrink-0" />
+            <p className="text-xs text-orange-100 leading-relaxed">
               <strong className="text-white font-semibold">Nota editorial:</strong>{" "}
               As contribuições recebidas passam por análise editorial e técnica antes de eventual publicação.
               O Observatório adota tratamento impessoal, anonimizado e orientado à sistematização de práticas,
@@ -27,15 +29,15 @@ export default function Footer() {
           {/* Brand */}
           <div className="md:col-span-1">
             <div className="flex items-center gap-3 mb-4">
-              <div className="w-9 h-9 rounded gradient-institutional flex items-center justify-center">
-                <span className="text-white font-bold text-sm">OB</span>
-              </div>
-              <div>
-                <div className="text-sm font-bold leading-tight">Observatório Normativo</div>
-                <div className="text-xs text-blue-300 leading-tight">ABAP — Arqueologia Preventiva</div>
-              </div>
+              <img
+                src={ABAP_LOGO}
+                alt="ABAP — Associação Brasileira de Arqueologia Preventiva"
+                className="h-10 w-auto object-contain brightness-0 invert"
+              />
             </div>
-            <p className="text-xs text-blue-200 leading-relaxed">
+            <div className="text-sm font-bold leading-tight mb-1">Observatório Normativo</div>
+            <div className="text-xs text-orange-300 leading-tight mb-3">ABAP — Arqueologia Preventiva</div>
+            <p className="text-xs text-orange-200 leading-relaxed">
               Plataforma técnica e colaborativa para acompanhamento da aplicação prática da normativa,
               identificação de desafios interpretativos e compartilhamento de boas práticas.
             </p>
@@ -43,7 +45,7 @@ export default function Footer() {
 
           {/* Navegação */}
           <div>
-            <h4 className="text-sm font-semibold mb-4 text-blue-100">Navegação</h4>
+            <h4 className="text-sm font-semibold mb-4 text-orange-100">Navegação</h4>
             <ul className="space-y-2">
               {[
                 { label: "Início", href: "/" },
@@ -53,7 +55,7 @@ export default function Footer() {
                 { label: "Contato", href: "/contato" },
               ].map((item) => (
                 <li key={item.href}>
-                  <Link href={item.href} className="text-xs text-blue-300 hover:text-white transition-colors">
+                  <Link href={item.href} className="text-xs text-orange-300 hover:text-white transition-colors">
                     {item.label}
                   </Link>
                 </li>
@@ -63,7 +65,7 @@ export default function Footer() {
 
           {/* Conteúdo */}
           <div>
-            <h4 className="text-sm font-semibold mb-4 text-blue-100">Conteúdo</h4>
+            <h4 className="text-sm font-semibold mb-4 text-orange-100">Conteúdo</h4>
             <ul className="space-y-2">
               {[
                 { label: "Casos e Experiências", href: "/casos" },
@@ -73,7 +75,7 @@ export default function Footer() {
                 { label: "Estatísticas", href: "/estatisticas" },
               ].map((item) => (
                 <li key={item.href}>
-                  <Link href={item.href} className="text-xs text-blue-300 hover:text-white transition-colors">
+                  <Link href={item.href} className="text-xs text-orange-300 hover:text-white transition-colors">
                     {item.label}
                   </Link>
                 </li>
@@ -83,11 +85,11 @@ export default function Footer() {
 
           {/* Contato */}
           <div>
-            <h4 className="text-sm font-semibold mb-4 text-blue-100">Contato</h4>
+            <h4 className="text-sm font-semibold mb-4 text-orange-100">Contato</h4>
             <div className="space-y-3">
               <a
                 href="mailto:observatorio@aabap.com.br"
-                className="flex items-center gap-2 text-xs text-blue-300 hover:text-white transition-colors"
+                className="flex items-center gap-2 text-xs text-orange-300 hover:text-white transition-colors"
               >
                 <Mail className="w-3.5 h-3.5" />
                 observatorio@aabap.com.br
@@ -96,20 +98,20 @@ export default function Footer() {
                 href="https://aabap.com.br"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-2 text-xs text-blue-300 hover:text-white transition-colors"
+                className="flex items-center gap-2 text-xs text-orange-300 hover:text-white transition-colors"
               >
                 <ExternalLink className="w-3.5 h-3.5" />
                 aabap.com.br
               </a>
             </div>
             <div className="mt-6">
-              <p className="text-xs text-blue-400 leading-relaxed">
+              <p className="text-xs text-orange-400 leading-relaxed">
                 Uma iniciativa da{" "}
                 <a
                   href="https://aabap.com.br"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-blue-300 hover:text-white transition-colors"
+                  className="text-orange-300 hover:text-white transition-colors"
                 >
                   Associação Brasileira de Arqueologia Preventiva (ABAP)
                 </a>
@@ -122,14 +124,14 @@ export default function Footer() {
       {/* Bottom bar */}
       <div className="border-t border-white/10">
         <div className="container py-4 flex flex-col sm:flex-row items-center justify-between gap-2">
-          <p className="text-xs text-blue-400">
+          <p className="text-xs text-orange-400">
             © {new Date().getFullYear()} Observatório Normativo da ABAP — Associação Brasileira de Arqueologia Preventiva. Todos os direitos reservados.
           </p>
           <div className="flex items-center gap-4">
-            <Link href="/diretrizes" className="text-xs text-blue-400 hover:text-blue-200 transition-colors">
+            <Link href="/diretrizes" className="text-xs text-orange-400 hover:text-orange-200 transition-colors">
               Diretrizes de Participação
             </Link>
-            <Link href="/contato" className="text-xs text-blue-400 hover:text-blue-200 transition-colors">
+            <Link href="/contato" className="text-xs text-orange-400 hover:text-orange-200 transition-colors">
               Contato
             </Link>
           </div>

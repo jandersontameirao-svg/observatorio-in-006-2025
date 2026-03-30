@@ -45,13 +45,13 @@ export default function Home() {
             <h1 className="text-4xl md:text-5xl font-bold leading-tight mb-5 text-white">
               Observatório Normativo da ABAP
             </h1>
-            <p className="text-lg md:text-xl text-blue-100 leading-relaxed mb-8 max-w-2xl">
+            <p className="text-lg md:text-xl text-orange-100 leading-relaxed mb-8 max-w-2xl">
               Plataforma colaborativa para acompanhar a aplicação prática da normativa,
               identificar desafios interpretativos e compartilhar boas práticas no setor.
             </p>
             <div className="flex flex-wrap gap-3">
               <Link href="/contribuicao">
-                <Button size="lg" className="bg-white text-primary hover:bg-blue-50 font-semibold shadow-md">
+                <Button size="lg" className="bg-white text-primary hover:bg-orange-50 font-semibold shadow-md">
                   <Send className="w-4 h-4 mr-2" />
                   Enviar Contribuição
                 </Button>
@@ -293,14 +293,14 @@ export default function Home() {
           <div className="max-w-2xl mx-auto">
             <Send className="w-10 h-10 mx-auto mb-5 opacity-80" />
             <h2 className="text-3xl font-bold mb-4 text-white">Contribua com o Observatório</h2>
-            <p className="text-blue-100 leading-relaxed mb-8">
+            <p className="text-orange-100 leading-relaxed mb-8">
               Compartilhe sua experiência prática com a aplicação da normativa. Sua contribuição,
               tratada de forma impessoal e anonimizada, ajuda a construir conhecimento coletivo
               e a promover maior previsibilidade e segurança jurídica no setor.
             </p>
             <div className="flex flex-wrap gap-3 justify-center">
               <Link href="/contribuicao">
-                <Button size="lg" className="bg-white text-primary hover:bg-blue-50 font-semibold shadow-md">
+                <Button size="lg" className="bg-white text-primary hover:bg-orange-50 font-semibold shadow-md">
                   <Send className="w-4 h-4 mr-2" />
                   Enviar Contribuição
                 </Button>

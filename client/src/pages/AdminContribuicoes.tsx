@@ -42,7 +42,7 @@ const STATUS_LABELS: Record<string, string> = {
 
 const STATUS_COLORS: Record<string, string> = {
   pending: "bg-amber-100 text-amber-800 border-amber-300",
-  under_review: "bg-blue-100 text-blue-800 border-blue-300",
+  under_review: "bg-orange-100 text-blue-800 border-blue-300",
   approved: "bg-emerald-100 text-emerald-800 border-emerald-300",
   rejected: "bg-red-100 text-red-800 border-red-300",
   published: "bg-purple-100 text-purple-800 border-purple-300",
@@ -54,7 +54,7 @@ const NATURE_COLORS: Record<string, string> = {
   duvida_recorrente: "bg-yellow-100 text-yellow-800 border-yellow-300",
   boa_pratica: "bg-emerald-100 text-emerald-800 border-emerald-300",
   fluxo_eficiente: "bg-teal-100 text-teal-800 border-teal-300",
-  sugestao_uniformizacao: "bg-blue-100 text-blue-800 border-blue-300",
+  sugestao_uniformizacao: "bg-orange-100 text-blue-800 border-blue-300",
   outro: "bg-gray-100 text-gray-800 border-gray-300",
 };
 
@@ -133,25 +133,25 @@ function AdminLayout({ children, title }: { children: React.ReactNode; title: st
   return (
     <div className="min-h-screen bg-slate-50">
       {/* Top bar */}
-      <div className="bg-[oklch(0.22_0.06_252)] text-white px-6 py-3 flex items-center justify-between">
+      <div className="bg-[oklch(0.22_0.06_38)] text-white px-6 py-3 flex items-center justify-between">
         <div className="flex items-center gap-3">
           <div className="w-7 h-7 rounded gradient-institutional flex items-center justify-center">
             <span className="text-white font-bold text-xs">OB</span>
           </div>
           <span className="text-sm font-semibold">Observatório Normativo da ABAP</span>
-          <span className="text-blue-300 text-xs hidden sm:block">/ Painel Administrativo</span>
+          <span className="text-orange-300 text-xs hidden sm:block">/ Painel Administrativo</span>
         </div>
         <div className="flex items-center gap-4">
-          <Link href="/" className="text-xs text-blue-300 hover:text-white transition-colors flex items-center gap-1">
+          <Link href="/" className="text-xs text-orange-300 hover:text-white transition-colors flex items-center gap-1">
             <ExternalLink className="w-3 h-3" /> Ver site
           </Link>
-          <Link href="/admin" className="text-xs text-blue-300 hover:text-white transition-colors">
+          <Link href="/admin" className="text-xs text-orange-300 hover:text-white transition-colors">
             Dashboard
           </Link>
-          <span className="text-xs text-blue-200 hidden sm:block">{user?.name}</span>
+          <span className="text-xs text-orange-200 hidden sm:block">{user?.name}</span>
           <button
             onClick={() => logoutMutation.mutate()}
-            className="text-xs text-blue-300 hover:text-red-300 transition-colors"
+            className="text-xs text-orange-300 hover:text-red-300 transition-colors"
           >
             Sair
           </button>
@@ -180,7 +180,7 @@ function ContribuicoesStats() {
   const statCards = [
     { label: "Total Recebidas", value: stats?.totalContributions ?? 0, icon: Send, color: "text-slate-700", bg: "bg-slate-100" },
     { label: "Pendentes", value: stats?.pendingContributions ?? 0, icon: Clock, color: "text-amber-700", bg: "bg-amber-50", highlight: (stats?.pendingContributions ?? 0) > 0 },
-    { label: "Em Análise", value: stats?.underReviewContributions ?? 0, icon: RefreshCw, color: "text-blue-700", bg: "bg-blue-50" },
+    { label: "Em Análise", value: stats?.underReviewContributions ?? 0, icon: RefreshCw, color: "text-blue-700", bg: "bg-orange-50" },
     { label: "Aprovadas", value: stats?.approvedContributions ?? 0, icon: CheckCircle2, color: "text-emerald-700", bg: "bg-emerald-50" },
     { label: "Rejeitadas", value: stats?.rejectedContributions ?? 0, icon: X, color: "text-red-700", bg: "bg-red-50" },
     { label: "Publicadas", value: stats?.publishedContributions ?? 0, icon: BarChart3, color: "text-purple-700", bg: "bg-purple-50" },
@@ -403,7 +403,7 @@ export function AdminContribuicoesPage() {
                   <div className="shrink-0 text-center">
                     <div className="text-xs font-mono text-muted-foreground">#{c.id}</div>
                     <div className={`w-8 h-8 rounded-full flex items-center justify-center mt-1 ${
-                      c.contributionMode === "identified" ? "bg-blue-100" : "bg-gray-100"
+                      c.contributionMode === "identified" ? "bg-orange-100" : "bg-gray-100"
                     }`}>
                       <User className={`w-4 h-4 ${c.contributionMode === "identified" ? "text-blue-600" : "text-gray-500"}`} />
                     </div>
@@ -464,7 +464,7 @@ export function AdminContribuicoesPage() {
                         <Button
                           size="sm"
                           variant="outline"
-                          className="text-xs h-7 gap-1 text-blue-700 border-blue-300 hover:bg-blue-50"
+                          className="text-xs h-7 gap-1 text-blue-700 border-blue-300 hover:bg-orange-50"
                           onClick={(e) => { e.stopPropagation(); updateStatus.mutate({ id: c.id, status: "under_review" }); }}
                         >
                           <Clock className="w-3 h-3" /> Iniciar análise
@@ -623,7 +623,7 @@ function ContribuicaoDetalheModal({
                 <TabsTrigger value="identificacao" className="flex-1">
                   Identificação
                   {c.contributionMode === "identified" && (
-                    <span className="ml-1 w-2 h-2 rounded-full bg-blue-500 inline-block" />
+                    <span className="ml-1 w-2 h-2 rounded-full bg-orange-500 inline-block" />
                   )}
                 </TabsTrigger>
                 <TabsTrigger value="contexto" className="flex-1">Contexto</TabsTrigger>
@@ -692,7 +692,7 @@ function ContribuicaoDetalheModal({
               <TabsContent value="identificacao" className="mt-4">
                 {c.contributionMode === "identified" ? (
                   <div className="space-y-4">
-                    <div className="bg-blue-50 border border-blue-200 rounded-lg p-4 flex items-start gap-3">
+                    <div className="bg-orange-50 border border-orange-200 rounded-lg p-4 flex items-start gap-3">
                       <AlertCircle className="w-5 h-5 text-blue-600 shrink-0 mt-0.5" />
                       <div>
                         <p className="text-sm font-semibold text-blue-800">Contribuição Identificada</p>
@@ -820,7 +820,7 @@ function ContribuicaoDetalheModal({
                       <Button
                         variant="outline"
                         size="sm"
-                        className="gap-1 border-blue-300 text-blue-700 hover:bg-blue-50"
+                        className="gap-1 border-blue-300 text-blue-700 hover:bg-orange-50"
                         onClick={() => handleStatusChange("under_review")}
                         disabled={updateStatus.isPending}
                       >
@@ -960,7 +960,7 @@ export function AdminContribuicaoDetalhePage({ params }: { params: { id: string 
           <StatusBadge status={c.status} />
           <ModeBadge mode={c.contributionMode} />
           {c.contributionMode === "identified" && c.status === "pending" && (
-            <span className="inline-flex items-center gap-1 text-xs text-blue-600 font-medium bg-blue-50 border border-blue-200 px-2 py-1 rounded-full">
+            <span className="inline-flex items-center gap-1 text-xs text-blue-600 font-medium bg-orange-50 border border-orange-200 px-2 py-1 rounded-full">
               <AlertCircle className="w-3 h-3" /> Aguarda resposta técnica
             </span>
           )}
@@ -968,7 +968,7 @@ export function AdminContribuicaoDetalhePage({ params }: { params: { id: string 
 
         {/* Identificação */}
         {c.contributionMode === "identified" && (
-          <Card className="border-blue-200 bg-blue-50/50">
+          <Card className="border-orange-200 bg-orange-50/50">
             <CardHeader className="pb-3">
               <CardTitle className="text-base flex items-center gap-2">
                 <User className="w-4 h-4 text-blue-600" /> Dados do Contribuinte (Confidencial)
@@ -1080,7 +1080,7 @@ export function AdminContribuicaoDetalhePage({ params }: { params: { id: string 
               {c.status === "pending" && (
                 <Button
                   variant="outline"
-                  className="gap-1 border-blue-300 text-blue-700 hover:bg-blue-50"
+                  className="gap-1 border-blue-300 text-blue-700 hover:bg-orange-50"
                   onClick={() => updateStatus.mutate({ id, status: "under_review", adminNotes: adminNote || undefined })}
                   disabled={updateStatus.isPending}
                 >

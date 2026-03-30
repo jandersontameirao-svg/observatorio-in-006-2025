@@ -76,7 +76,7 @@ function AdminSidebar({ active, onClose }: { active: string; onClose?: () => voi
           </div>
           <div>
             <div className="text-sm font-bold text-white leading-tight">Observatório</div>
-            <div className="text-xs text-blue-300 leading-tight">Painel Administrativo</div>
+            <div className="text-xs text-orange-300 leading-tight">Painel Administrativo</div>
           </div>
         </div>
       </div>
@@ -331,7 +331,7 @@ export function AdminContribuicoes() {
                       <Button
                         size="sm"
                         variant="outline"
-                        className="text-xs text-blue-700 border-blue-300 hover:bg-blue-50"
+                        className="text-xs text-blue-700 border-blue-300 hover:bg-orange-50"
                         onClick={() => updateStatus.mutate({ id: c.id, status: "under_review" })}
                       >
                         Iniciar análise
@@ -419,7 +419,7 @@ export function AdminContribuicaoDetalhe({ params }: { params: { id: string } })
           <CardHeader><CardTitle className="text-base">Ações Editoriais</CardTitle></CardHeader>
           <CardContent className="flex flex-wrap gap-3">
             {c.status === "pending" && (
-              <Button onClick={() => updateStatus.mutate({ id, status: "under_review" })} variant="outline" className="border-blue-300 text-blue-700 hover:bg-blue-50">
+              <Button onClick={() => updateStatus.mutate({ id, status: "under_review" })} variant="outline" className="border-blue-300 text-blue-700 hover:bg-orange-50">
                 Iniciar análise
               </Button>
             )}

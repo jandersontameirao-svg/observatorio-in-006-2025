@@ -49,7 +49,7 @@ export default function Header() {
   return (
     <header className="sticky top-0 z-50 bg-white border-b border-border shadow-sm">
       {/* Top bar */}
-      <div className="bg-[oklch(0.22_0.06_252)] text-white py-1.5">
+      <div className="bg-[oklch(0.20_0.07_38)] text-white py-1.5">
         <div className="container flex items-center justify-between text-xs">
           <span className="opacity-80">Observatório Normativo da Associação Brasileira de Arqueologia Preventiva — ABAP</span>
           <div className="flex items-center gap-4">
@@ -71,9 +71,11 @@ export default function Header() {
         <div className="flex items-center justify-between h-16">
           {/* Logo */}
           <Link href="/" className="flex items-center gap-3 group">
-            <div className="w-9 h-9 rounded gradient-institutional flex items-center justify-center shadow-sm">
-              <span className="text-white font-bold text-sm">OB</span>
-            </div>
+            <img
+              src="https://d2xsxph8kpxj0f.cloudfront.net/310419663028979380/AgMpjhTuzWDgFv5nCDRzHb/abap-logo_fd54d7a7.webp"
+              alt="ABAP — Associação Brasileira de Arqueologia Preventiva"
+              className="h-10 w-auto object-contain"
+            />
             <div className="hidden sm:block">
               <div className="text-sm font-bold text-primary leading-tight">Observatório Normativo</div>
               <div className="text-xs text-muted-foreground leading-tight">ABAP — Arqueologia Preventiva</div>

@@ -77,9 +77,9 @@ function ModeSelector({ onSelect }: { onSelect: (mode: "anonymous" | "identified
       {/* Hero */}
       <section className="gradient-institutional text-white py-12">
         <div className="container max-w-4xl">
-          <div className="text-xs font-semibold uppercase tracking-widest text-blue-200 mb-3">Participação</div>
+          <div className="text-xs font-semibold uppercase tracking-widest text-orange-200 mb-3">Participação</div>
           <h1 className="text-3xl font-bold mb-3 text-white">Enviar Contribuição</h1>
-          <p className="text-blue-100 leading-relaxed max-w-2xl">
+          <p className="text-orange-100 leading-relaxed max-w-2xl">
             Compartilhe sua experiência prática com a aplicação da normativa. Escolha abaixo
             o modelo de contribuição mais adequado ao seu caso.
           </p>
@@ -456,7 +456,7 @@ function SuccessScreen({ mode, onReset }: { mode: "anonymous" | "identified"; on
             </div>
           </div>
         ) : (
-          <div className="bg-blue-50 border border-blue-200 rounded-xl p-5 text-left mb-8">
+          <div className="bg-orange-50 border border-orange-200 rounded-xl p-5 text-left mb-8">
             <p className="text-sm text-blue-800 leading-relaxed">
               <strong>Lembre-se:</strong> O envio não implica publicação automática. As contribuições passam
               por análise editorial e técnica antes de eventual publicação em formato anonimizado e impessoal.
@@ -512,7 +512,7 @@ function AnonymousForm({ onBack, onSuccess }: { onBack: () => void; onSuccess: (
       {/* Hero */}
       <section className="gradient-institutional text-white py-10">
         <div className="container max-w-4xl">
-          <button onClick={onBack} className="flex items-center gap-2 text-blue-200 hover:text-white text-sm mb-4 transition-colors">
+          <button onClick={onBack} className="flex items-center gap-2 text-orange-200 hover:text-white text-sm mb-4 transition-colors">
             <ArrowLeft className="w-4 h-4" /> Voltar à seleção
           </button>
           <div className="flex items-center gap-3 mb-2">
@@ -521,7 +521,7 @@ function AnonymousForm({ onBack, onSuccess }: { onBack: () => void; onSuccess: (
             </div>
             <div>
               <h1 className="text-2xl font-bold text-white">Contribuição Anônima</h1>
-              <p className="text-blue-200 text-xs">Nenhum dado pessoal será coletado</p>
+              <p className="text-orange-200 text-xs">Nenhum dado pessoal será coletado</p>
             </div>
           </div>
         </div>
@@ -605,7 +605,7 @@ function IdentifiedForm({ onBack, onSuccess }: { onBack: () => void; onSuccess: 
       {/* Hero */}
       <section className="gradient-institutional text-white py-10">
         <div className="container max-w-4xl">
-          <button onClick={onBack} className="flex items-center gap-2 text-blue-200 hover:text-white text-sm mb-4 transition-colors">
+          <button onClick={onBack} className="flex items-center gap-2 text-orange-200 hover:text-white text-sm mb-4 transition-colors">
             <ArrowLeft className="w-4 h-4" /> Voltar à seleção
           </button>
           <div className="flex items-center gap-3 mb-2">
@@ -614,7 +614,7 @@ function IdentifiedForm({ onBack, onSuccess }: { onBack: () => void; onSuccess: 
             </div>
             <div>
               <h1 className="text-2xl font-bold text-white">Contribuição Identificada</h1>
-              <p className="text-blue-200 text-xs">Com dados de contato — garante resposta individualizada</p>
+              <p className="text-orange-200 text-xs">Com dados de contato — garante resposta individualizada</p>
             </div>
           </div>
         </div>

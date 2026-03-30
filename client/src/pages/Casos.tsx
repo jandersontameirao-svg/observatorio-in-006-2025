@@ -38,9 +38,9 @@ export function CasosPage() {
     <PublicLayout>
       <section className="gradient-institutional text-white py-12">
         <div className="container">
-          <div className="text-xs font-semibold uppercase tracking-widest text-blue-200 mb-3">Conteúdo</div>
+          <div className="text-xs font-semibold uppercase tracking-widest text-orange-200 mb-3">Conteúdo</div>
           <h1 className="text-3xl font-bold mb-3 text-white">Casos e Experiências</h1>
-          <p className="text-blue-100 max-w-2xl leading-relaxed">
+          <p className="text-orange-100 max-w-2xl leading-relaxed">
             Relatos tratados editorialmente sobre a aplicação prática da normativa, publicados em formato
             técnico, padronizado e impessoal.
           </p>
@@ -172,15 +172,15 @@ export function CasoDetalhe({ params }: { params: { slug: string } }) {
     <PublicLayout>
       <section className="gradient-institutional text-white py-12">
         <div className="container max-w-4xl">
-          <Link href="/casos" className="inline-flex items-center gap-1 text-blue-200 hover:text-white text-sm mb-4 transition-colors">
+          <Link href="/casos" className="inline-flex items-center gap-1 text-orange-200 hover:text-white text-sm mb-4 transition-colors">
             <ArrowLeft className="w-3.5 h-3.5" /> Casos e Experiências
           </Link>
           <div className="flex flex-wrap gap-2 mb-4">
             <span className={`text-xs font-medium px-2.5 py-1 rounded-full border bg-white/10 border-white/20 text-white`}>
               {CLASSIFICATION_LABELS[c.classification] ?? c.classification}
             </span>
-            {c.theme && <span className="text-xs px-2.5 py-1 rounded-full bg-white/10 border border-white/20 text-blue-100">{c.theme}</span>}
-            {c.state && <span className="text-xs px-2.5 py-1 rounded-full bg-white/10 border border-white/20 text-blue-100">{c.state}</span>}
+            {c.theme && <span className="text-xs px-2.5 py-1 rounded-full bg-white/10 border border-white/20 text-orange-100">{c.theme}</span>}
+            {c.state && <span className="text-xs px-2.5 py-1 rounded-full bg-white/10 border border-white/20 text-orange-100">{c.state}</span>}
           </div>
           <h1 className="text-3xl font-bold text-white leading-tight">{c.title}</h1>
         </div>

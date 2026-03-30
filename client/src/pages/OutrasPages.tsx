@@ -23,9 +23,9 @@ export function TemasPage() {
     <PublicLayout>
       <section className="gradient-institutional text-white py-12">
         <div className="container">
-          <div className="text-xs font-semibold uppercase tracking-widest text-blue-200 mb-3">Biblioteca Temática</div>
+          <div className="text-xs font-semibold uppercase tracking-widest text-orange-200 mb-3">Biblioteca Temática</div>
           <h1 className="text-3xl font-bold mb-3 text-white">Temas Recorrentes</h1>
-          <p className="text-blue-100 max-w-2xl leading-relaxed">
+          <p className="text-orange-100 max-w-2xl leading-relaxed">
             Consolidação dos temas mais frequentes observados nas contribuições recebidas,
             organizados como uma biblioteca temática de referência.
           </p>
@@ -88,7 +88,7 @@ export function TemaDetalhe({ params }: { params: { slug: string } }) {
     <PublicLayout>
       <section className="gradient-institutional text-white py-12">
         <div className="container max-w-4xl">
-          <Link href="/temas" className="inline-flex items-center gap-1 text-blue-200 hover:text-white text-sm mb-4 transition-colors"><ArrowLeft className="w-3.5 h-3.5" /> Temas Recorrentes</Link>
+          <Link href="/temas" className="inline-flex items-center gap-1 text-orange-200 hover:text-white text-sm mb-4 transition-colors"><ArrowLeft className="w-3.5 h-3.5" /> Temas Recorrentes</Link>
           <h1 className="text-3xl font-bold text-white">{t.title}</h1>
         </div>
       </section>
@@ -122,9 +122,9 @@ export function RelatoriosPage() {
     <PublicLayout>
       <section className="gradient-institutional text-white py-12">
         <div className="container">
-          <div className="text-xs font-semibold uppercase tracking-widest text-blue-200 mb-3">Publicações</div>
+          <div className="text-xs font-semibold uppercase tracking-widest text-orange-200 mb-3">Publicações</div>
           <h1 className="text-3xl font-bold mb-3 text-white">Relatórios e Análises</h1>
-          <p className="text-blue-100 max-w-2xl leading-relaxed">
+          <p className="text-orange-100 max-w-2xl leading-relaxed">
             Relatórios periódicos, sínteses temáticas, leituras analíticas e panoramas das contribuições recebidas.
           </p>
         </div>
@@ -190,10 +190,10 @@ export function RelatorioDetalhe({ params }: { params: { slug: string } }) {
     <PublicLayout>
       <section className="gradient-institutional text-white py-12">
         <div className="container max-w-4xl">
-          <Link href="/relatorios" className="inline-flex items-center gap-1 text-blue-200 hover:text-white text-sm mb-4 transition-colors"><ArrowLeft className="w-3.5 h-3.5" /> Relatórios</Link>
-          <span className="text-xs font-medium bg-white/15 px-2.5 py-1 rounded-full text-blue-100 mb-4 inline-block">{REPORT_TYPE_LABELS[r.reportType]}</span>
+          <Link href="/relatorios" className="inline-flex items-center gap-1 text-orange-200 hover:text-white text-sm mb-4 transition-colors"><ArrowLeft className="w-3.5 h-3.5" /> Relatórios</Link>
+          <span className="text-xs font-medium bg-white/15 px-2.5 py-1 rounded-full text-orange-100 mb-4 inline-block">{REPORT_TYPE_LABELS[r.reportType]}</span>
           <h1 className="text-3xl font-bold text-white">{r.title}</h1>
-          {r.period && <p className="text-blue-200 mt-2 text-sm">{r.period}</p>}
+          {r.period && <p className="text-orange-200 mt-2 text-sm">{r.period}</p>}
         </div>
       </section>
       <section className="py-12 bg-white">
@@ -232,9 +232,9 @@ export function DiretrizesPage() {
     <PublicLayout>
       <section className="gradient-institutional text-white py-12">
         <div className="container max-w-4xl">
-          <div className="text-xs font-semibold uppercase tracking-widest text-blue-200 mb-3">Participação</div>
+          <div className="text-xs font-semibold uppercase tracking-widest text-orange-200 mb-3">Participação</div>
           <h1 className="text-3xl font-bold mb-3 text-white">Diretrizes de Participação</h1>
-          <p className="text-blue-100 max-w-2xl leading-relaxed">
+          <p className="text-orange-100 max-w-2xl leading-relaxed">
             Regras, critérios e termos que regem o envio e o tratamento editorial das contribuições no Observatório.
           </p>
         </div>
@@ -301,7 +301,7 @@ export function DiretrizesPage() {
               </ul>
             </div>
           ))}
-          <div className="bg-blue-50 border border-blue-200 rounded-xl p-6">
+          <div className="bg-orange-50 border border-orange-200 rounded-xl p-6">
             <p className="text-sm text-blue-800 leading-relaxed">
               <strong>Dúvidas sobre as diretrizes?</strong> Entre em contato com a equipe do Observatório pelo formulário de contato ou pelo e-mail institucional. Estamos disponíveis para esclarecer qualquer questão sobre o processo de participação.
             </p>
@@ -336,9 +336,9 @@ export function ContatoPage() {
     <PublicLayout>
       <section className="gradient-institutional text-white py-12">
         <div className="container max-w-4xl">
-          <div className="text-xs font-semibold uppercase tracking-widest text-blue-200 mb-3">Fale Conosco</div>
+          <div className="text-xs font-semibold uppercase tracking-widest text-orange-200 mb-3">Fale Conosco</div>
           <h1 className="text-3xl font-bold mb-3 text-white">Contato</h1>
-          <p className="text-blue-100 max-w-2xl leading-relaxed">
+          <p className="text-orange-100 max-w-2xl leading-relaxed">
             Entre em contato com a equipe do Observatório para dúvidas, sugestões ou informações institucionais.
           </p>
         </div>
@@ -357,7 +357,7 @@ export function ContatoPage() {
                 <h3 className="font-semibold text-foreground text-sm mb-1">Site da ABAP</h3>
                 <a href="https://aabap.com.br" target="_blank" rel="noopener noreferrer" className="text-sm text-primary hover:underline">aabap.com.br</a>
               </div>
-              <div className="bg-blue-50 border border-blue-200 rounded-xl p-5">
+              <div className="bg-orange-50 border border-orange-200 rounded-xl p-5">
                 <p className="text-xs text-blue-800 leading-relaxed">
                   Este canal é destinado a dúvidas institucionais e informações sobre o Observatório. Para enviar contribuições técnicas, utilize o formulário específico.
                 </p>
@@ -430,9 +430,9 @@ export function EstatisticasPage() {
     <PublicLayout>
       <section className="gradient-institutional text-white py-12">
         <div className="container">
-          <div className="text-xs font-semibold uppercase tracking-widest text-blue-200 mb-3">Dados</div>
+          <div className="text-xs font-semibold uppercase tracking-widest text-orange-200 mb-3">Dados</div>
           <h1 className="text-3xl font-bold mb-3 text-white">Estatísticas do Observatório</h1>
-          <p className="text-blue-100 max-w-2xl leading-relaxed">
+          <p className="text-orange-100 max-w-2xl leading-relaxed">
             Visualização de dados sobre as contribuições recebidas, casos publicados e distribuição temática e regional.
           </p>
         </div>

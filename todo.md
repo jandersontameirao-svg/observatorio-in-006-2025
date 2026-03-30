@@ -86,3 +86,10 @@
 - [x] Indicador visual de contribuições identificadas que aguardam resposta
 - [x] Exportação de dados (CSV)
 - [x] Dashboard de estatísticas de contribuições no painel admin
+
+## Atualização: Identidade Visual ABAP
+- [x] Upload da logo oficial da ABAP para CDN
+- [x] Atualizar paleta de cores para laranja/terracota ABAP (#C0522A e variantes)
+- [x] Substituir ícone "OB" pela logo oficial no Header
+- [x] Substituir ícone "OB" pela logo oficial no Footer
+- [x] Ajustar gradientes, botões e elementos de destaque para a nova paleta

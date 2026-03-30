@@ -29,9 +29,9 @@ export function BoasPraticasPage() {
     <PublicLayout>
       <section className="gradient-institutional text-white py-12">
         <div className="container">
-          <div className="text-xs font-semibold uppercase tracking-widest text-blue-200 mb-3">Conteúdo</div>
+          <div className="text-xs font-semibold uppercase tracking-widest text-orange-200 mb-3">Conteúdo</div>
           <h1 className="text-3xl font-bold mb-3 text-white">Boas Práticas</h1>
-          <p className="text-blue-100 max-w-2xl leading-relaxed">
+          <p className="text-orange-100 max-w-2xl leading-relaxed">
             Experiências bem-sucedidas, soluções adequadas e práticas administrativas que contribuem
             para maior previsibilidade e segurança jurídica.
           </p>
@@ -110,7 +110,7 @@ export function BoaPraticaDetalhe({ params }: { params: { slug: string } }) {
     <PublicLayout>
       <section className="gradient-institutional text-white py-12">
         <div className="container max-w-4xl">
-          <Link href="/boas-praticas" className="inline-flex items-center gap-1 text-blue-200 hover:text-white text-sm mb-4 transition-colors">
+          <Link href="/boas-praticas" className="inline-flex items-center gap-1 text-orange-200 hover:text-white text-sm mb-4 transition-colors">
             <ArrowLeft className="w-3.5 h-3.5" /> Boas Práticas
           </Link>
           <span className="badge-boa-pratica mb-4 inline-block">Boa Prática</span>

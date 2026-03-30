@@ -10,13 +10,13 @@ export default function Sobre() {
       <section className="gradient-institutional text-white py-16">
         <div className="container">
           <div className="max-w-3xl">
-            <div className="text-xs font-semibold uppercase tracking-widest text-blue-200 mb-3">
+            <div className="text-xs font-semibold uppercase tracking-widest text-orange-200 mb-3">
               Sobre o Observatório
             </div>
             <h1 className="text-4xl font-bold mb-5 text-white">
               Uma iniciativa técnica para o setor de arqueologia preventiva
             </h1>
-            <p className="text-blue-100 text-lg leading-relaxed">
+            <p className="text-orange-100 text-lg leading-relaxed">
               O Observatório Normativo da ABAP é um espaço técnico de escuta, sistematização
               e aprendizado coletivo sobre a aplicação prática da normativa.
             </p>
@@ -219,13 +219,13 @@ export default function Sobre() {
       <section className="py-12 gradient-institutional text-white">
         <div className="container text-center">
           <h2 className="text-2xl font-bold mb-4 text-white">Pronto para contribuir?</h2>
-          <p className="text-blue-100 mb-6 max-w-xl mx-auto">
+          <p className="text-orange-100 mb-6 max-w-xl mx-auto">
             Leia as diretrizes de participação e envie sua contribuição. Juntos, construímos
             conhecimento mais sólido e previsível para o setor.
           </p>
           <div className="flex flex-wrap gap-3 justify-center">
             <Link href="/contribuicao">
-              <Button size="lg" className="bg-white text-primary hover:bg-blue-50 font-semibold">
+              <Button size="lg" className="bg-white text-primary hover:bg-orange-50 font-semibold">
                 Enviar Contribuição
               </Button>
             </Link>
