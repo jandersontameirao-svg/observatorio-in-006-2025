@@ -28,9 +28,12 @@ export type InsertUser = typeof users.$inferInsert;
 export const contributions = mysqlTable("contributions", {
   id: int("id").autoincrement().primaryKey(),
 
-  // Bloco 1 — Identificação
-  contributorName: varchar("contributorName", { length: 255 }).notNull(),
-  contributorEmail: varchar("contributorEmail", { length: 320 }).notNull(),
+  // Modo de contribuição
+  contributionMode: mysqlEnum("contributionMode", ["anonymous", "identified"]).default("anonymous").notNull(),
+
+  // Bloco 1 — Identificação (apenas para contribuições identificadas)
+  contributorName: varchar("contributorName", { length: 255 }),
+  contributorEmail: varchar("contributorEmail", { length: 320 }),
   contributorOrg: varchar("contributorOrg", { length: 255 }),
   contributorRole: varchar("contributorRole", { length: 255 }),
   contributorPhone: varchar("contributorPhone", { length: 50 }),

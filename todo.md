@@ -62,3 +62,11 @@
 ## Testes
 - [x] Testes vitest para routers principais (14 testes passando)
 - [x] Checkpoint final
+
+## Atualização: Dois Modelos de Contribuição
+- [x] Formulário com seleção inicial: Anônima vs. Identificada (fluxos separados e independentes)
+- [x] Modelo Anônimo: sem campos de identificação, disclaimer claro sobre ausência de resposta
+- [x] Modelo Identificado: campos de nome, e-mail, OAB/instituição, com destaque garantindo resposta
+- [x] Destaque visual (badge/banner) diferenciando os dois modelos na página de contribuição
+- [x] Atualizar schema/backend para armazenar o tipo de contribuição (anonymous | identified) e dados de contato opcionais
+- [x] Atualizar painel admin para exibir o tipo de contribuição e dados de contato quando identificada

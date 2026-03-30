@@ -68,8 +68,11 @@ const contributionsRouter = router({
   submit: publicProcedure
     .input(
       z.object({
-        contributorName: z.string().min(2),
-        contributorEmail: z.string().email(),
+        // Modo de contribuição
+        contributionMode: z.enum(["anonymous", "identified"]),
+        // Identificação (obrigatória apenas no modo identified)
+        contributorName: z.string().min(2).optional(),
+        contributorEmail: z.string().email().optional(),
         contributorOrg: z.string().optional(),
         contributorRole: z.string().optional(),
         contributorPhone: z.string().optional(),
@@ -102,9 +105,13 @@ const contributionsRouter = router({
     )
     .mutation(async ({ input }) => {
       const result = await createContribution(input);
+      const modeLabel = input.contributionMode === "identified" ? "identificada" : "anônima";
+      const senderLabel = input.contributionMode === "identified" && input.contributorName
+        ? `${input.contributorName} (${input.contributorOrg ?? "sem organização"})`
+        : "Contribuinte anônimo";
       await notifyOwner({
-        title: "Nova contribuição recebida",
-        content: `Uma nova contribuição foi enviada por ${input.contributorName} (${input.contributorOrg ?? "sem organização"}). Natureza: ${input.natureType}. Tema: ${input.mainTheme ?? "não informado"}.`,
+        title: `Nova contribuição ${modeLabel} recebida`,
+        content: `Uma nova contribuição ${modeLabel} foi enviada por ${senderLabel}. Natureza: ${input.natureType}. Tema: ${input.mainTheme ?? "não informado"}.`,
       });
       return { success: true, insertId: (result as any)?.insertId };
     }),
