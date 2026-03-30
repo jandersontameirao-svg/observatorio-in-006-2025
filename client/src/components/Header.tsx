@@ -51,7 +51,7 @@ export default function Header() {
       {/* Top bar */}
       <div className="bg-[oklch(0.22_0.06_252)] text-white py-1.5">
         <div className="container flex items-center justify-between text-xs">
-          <span className="opacity-80">Observatório de Direito Processual da ABAP</span>
+          <span className="opacity-80">Observatório Normativo da Associação Brasileira de Arqueologia Preventiva — ABAP</span>
           <div className="flex items-center gap-4">
             {isAuthenticated ? (
               <Link href="/admin" className="opacity-80 hover:opacity-100 transition-opacity">
@@ -75,8 +75,8 @@ export default function Header() {
               <span className="text-white font-bold text-sm">OB</span>
             </div>
             <div className="hidden sm:block">
-              <div className="text-sm font-bold text-primary leading-tight">Observatório</div>
-              <div className="text-xs text-muted-foreground leading-tight">IN 006/2025 · ABAP</div>
+              <div className="text-sm font-bold text-primary leading-tight">Observatório Normativo</div>
+              <div className="text-xs text-muted-foreground leading-tight">ABAP — Arqueologia Preventiva</div>
             </div>
           </Link>
 

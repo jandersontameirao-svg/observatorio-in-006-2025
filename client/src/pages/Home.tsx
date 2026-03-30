@@ -43,7 +43,7 @@ export default function Home() {
               Observatório Técnico e Institucional
             </div>
             <h1 className="text-4xl md:text-5xl font-bold leading-tight mb-5 text-white">
-              Observatório de Direito Processual da ABAP
+              Observatório Normativo da ABAP
             </h1>
             <p className="text-lg md:text-xl text-blue-100 leading-relaxed mb-8 max-w-2xl">
               Plataforma colaborativa para acompanhar a aplicação prática da normativa,
@@ -79,7 +79,7 @@ export default function Home() {
                 Um espaço técnico de escuta, sistematização e aprendizado coletivo
               </h2>
               <p className="text-muted-foreground leading-relaxed mb-5">
-                O Observatório de Direito Processual da ABAP foi concebido como uma plataforma técnica, colaborativa
+                O Observatório Normativo da ABAP foi concebido como uma plataforma técnica, colaborativa
                 e institucional voltada ao acompanhamento da aplicação prática da normativa. A iniciativa busca reunir
                 contribuições sobre a aplicação prática da normativa, permitindo identificar pontos de convergência,
                 desafios interpretativos e experiências bem-sucedidas.

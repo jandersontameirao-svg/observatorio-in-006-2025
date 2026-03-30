@@ -17,7 +17,7 @@ export default function Sobre() {
               Uma iniciativa técnica para o setor de arqueologia preventiva
             </h1>
             <p className="text-blue-100 text-lg leading-relaxed">
-              O Observatório de Direito Processual da ABAP é um espaço técnico de escuta, sistematização
+              O Observatório Normativo da ABAP é um espaço técnico de escuta, sistematização
               e aprendizado coletivo sobre a aplicação prática da normativa.
             </p>
           </div>

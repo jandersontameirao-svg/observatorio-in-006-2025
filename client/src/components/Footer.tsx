@@ -31,8 +31,8 @@ export default function Footer() {
                 <span className="text-white font-bold text-sm">OB</span>
               </div>
               <div>
-                <div className="text-sm font-bold leading-tight">Observatório</div>
-                <div className="text-xs text-blue-300 leading-tight">IN 006/2025 · ABAP</div>
+                <div className="text-sm font-bold leading-tight">Observatório Normativo</div>
+                <div className="text-xs text-blue-300 leading-tight">ABAP — Arqueologia Preventiva</div>
               </div>
             </div>
             <p className="text-xs text-blue-200 leading-relaxed">
@@ -123,7 +123,7 @@ export default function Footer() {
       <div className="border-t border-white/10">
         <div className="container py-4 flex flex-col sm:flex-row items-center justify-between gap-2">
           <p className="text-xs text-blue-400">
-            © {new Date().getFullYear()} Observatório de Direito Processual da ABAP. Todos os direitos reservados.
+            © {new Date().getFullYear()} Observatório Normativo da ABAP — Associação Brasileira de Arqueologia Preventiva. Todos os direitos reservados.
           </p>
           <div className="flex items-center gap-4">
             <Link href="/diretrizes" className="text-xs text-blue-400 hover:text-blue-200 transition-colors">

@@ -70,3 +70,6 @@
 - [x] Destaque visual (badge/banner) diferenciando os dois modelos na página de contribuição
 - [x] Atualizar schema/backend para armazenar o tipo de contribuição (anonymous | identified) e dados de contato opcionais
 - [x] Atualizar painel admin para exibir o tipo de contribuição e dados de contato quando identificada
+
+## Atualização: Nome do Portal
+- [x] Atualizar nome para "Observatório Normativo da ABAP" em todos os componentes, páginas e metadados
