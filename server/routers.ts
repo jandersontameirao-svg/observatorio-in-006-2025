@@ -37,6 +37,7 @@ import {
   updateReport,
 } from "./db";
 import { notifyOwner } from "./_core/notification";
+import { sendContributionNotification, sendContributorConfirmation } from "./email";
 import { COOKIE_NAME } from "@shared/const";
 import { getSessionCookieOptions } from "./_core/cookies";
 import { systemRouter } from "./_core/systemRouter";
@@ -105,15 +106,43 @@ const contributionsRouter = router({
     )
     .mutation(async ({ input }) => {
       const result = await createContribution(input);
+      const insertId = (result as any)?.insertId as number | undefined;
       const modeLabel = input.contributionMode === "identified" ? "identificada" : "anônima";
       const senderLabel = input.contributionMode === "identified" && input.contributorName
         ? `${input.contributorName} (${input.contributorOrg ?? "sem organização"})`
         : "Contribuinte anônimo";
+
+      // Notificação interna (painel Manus)
       await notifyOwner({
         title: `Nova contribuição ${modeLabel} recebida`,
         content: `Uma nova contribuição ${modeLabel} foi enviada por ${senderLabel}. Natureza: ${input.natureType}. Tema: ${input.mainTheme ?? "não informado"}.`,
       });
-      return { success: true, insertId: (result as any)?.insertId };
+
+      // Notificação por e-mail para contato@aabap.com.br e presidencia@aabap.com.br
+      void sendContributionNotification({
+        contributionMode: input.contributionMode,
+        natureType: input.natureType,
+        mainTheme: input.mainTheme,
+        state: input.state,
+        description: input.description,
+        contributorName: input.contributorName,
+        contributorEmail: input.contributorEmail,
+        contributorOrg: input.contributorOrg,
+        contributorRole: input.contributorRole,
+        insertId,
+      });
+
+      // Confirmação ao contribuinte identificado
+      if (input.contributionMode === "identified" && input.contributorName && input.contributorEmail) {
+        void sendContributorConfirmation({
+          name: input.contributorName,
+          email: input.contributorEmail,
+          natureType: input.natureType,
+          insertId,
+        });
+      }
+
+      return { success: true, insertId };
     }),
 
   uploadAttachment: publicProcedure

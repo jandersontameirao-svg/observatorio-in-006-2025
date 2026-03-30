@@ -73,3 +73,6 @@
 
 ## Atualização: Nome do Portal
 - [x] Atualizar nome para "Observatório Normativo da ABAP" em todos os componentes, páginas e metadados
+
+## Atualização: Notificação por E-mail
+- [x] Enviar e-mail automático para contato@aabap.com.br e presidencia@aabap.com.br a cada nova contribuição recebida
