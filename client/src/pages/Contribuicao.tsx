@@ -114,9 +114,12 @@ function ModeSelector({ onSelect }: { onSelect: (mode: "anonymous" | "identified
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {/* Card — Anônima */}
-            <button
+            <div
               onClick={() => onSelect("anonymous")}
-              className="group text-left w-full"
+              className="group text-left w-full cursor-pointer"
+              role="button"
+              tabIndex={0}
+              onKeyDown={(e) => e.key === "Enter" && onSelect("anonymous")}
             >
               <Card className="border-2 border-border hover:border-primary/40 transition-all duration-200 hover:shadow-md h-full">
                 <CardContent className="p-7">
@@ -154,21 +157,20 @@ function ModeSelector({ onSelect }: { onSelect: (mode: "anonymous" | "identified
                     </p>
                   </div>
 
-                  <Button
-                    type="button"
-                    variant="outline"
-                    className="w-full mt-5 border-primary text-primary hover:bg-primary hover:text-white transition-colors"
-                  >
+                  <div className="w-full mt-5 rounded-md border border-primary text-primary hover:bg-primary hover:text-white transition-colors text-sm font-medium h-10 flex items-center justify-center px-4">
                     Contribuir Anonimamente
-                  </Button>
+                  </div>
                 </CardContent>
               </Card>
-            </button>
+            </div>
 
             {/* Card — Identificada */}
-            <button
+            <div
               onClick={() => onSelect("identified")}
-              className="group text-left w-full"
+              className="group text-left w-full cursor-pointer"
+              role="button"
+              tabIndex={0}
+              onKeyDown={(e) => e.key === "Enter" && onSelect("identified")}
             >
               <Card className="border-2 border-primary/30 hover:border-primary transition-all duration-200 hover:shadow-lg h-full relative overflow-hidden">
                 {/* Destaque */}
@@ -210,15 +212,12 @@ function ModeSelector({ onSelect }: { onSelect: (mode: "anonymous" | "identified
                     </p>
                   </div>
 
-                  <Button
-                    type="button"
-                    className="w-full mt-5 bg-primary text-white hover:bg-primary/90 transition-colors"
-                  >
+                  <div className="w-full mt-5 rounded-md bg-primary text-white hover:bg-primary/90 transition-colors text-sm font-medium h-10 flex items-center justify-center px-4">
                     Contribuir com Identificação
-                  </Button>
+                  </div>
                 </CardContent>
               </Card>
-            </button>
+            </div>
           </div>
 
           <p className="text-center text-xs text-muted-foreground mt-8">
