@@ -21,7 +21,7 @@ import {
   reports,
   users,
 } from "../drizzle/schema";
-import { ENV } from "./_core/env";
+import { ENV, isAdminEmail } from "./_core/env";
 
 let _db: ReturnType<typeof drizzle> | null = null;
 
@@ -62,7 +62,9 @@ export async function upsertUser(user: InsertUser): Promise<void> {
   if (user.role !== undefined) {
     values.role = user.role;
     updateSet.role = user.role;
-  } else if (user.openId === ENV.ownerOpenId) {
+  } else if (user.openId === ENV.ownerOpenId || isAdminEmail(user.email)) {
+    // Promove a admin o dono do app (OWNER_OPEN_ID) ou qualquer e-mail
+    // presente na lista de administradores (ENV.adminEmails).
     values.role = "admin";
     updateSet.role = "admin";
   }
