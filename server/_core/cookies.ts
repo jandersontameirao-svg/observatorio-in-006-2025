@@ -39,10 +39,14 @@ export function getSessionCookieOptions(
   //       ? hostname
   //       : undefined;
 
+  // Login first-party (mesma origem): SameSite=Lax é o correto e, ao contrário
+  // de "none", não exige o atributo Secure — o que evita que o cookie seja
+  // descartado pelo navegador quando o proxy (nginx) não repassa o header de
+  // HTTPS. Em HTTPS o cookie ainda sai como Secure.
   return {
     httpOnly: true,
     path: "/",
-    sameSite: "none",
+    sameSite: "lax",
     secure: isSecureRequest(req),
   };
 }
