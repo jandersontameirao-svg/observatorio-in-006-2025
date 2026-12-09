@@ -81,6 +81,19 @@ export async function getUserByOpenId(openId: string) {
   return result.length > 0 ? result[0] : undefined;
 }
 
+// Busca um usuário de login local (e-mail + senha) pelo e-mail.
+export async function getUserByEmailWithPassword(email: string) {
+  const db = await getDb();
+  if (!db) return undefined;
+  const normalized = email.trim().toLowerCase();
+  const result = await db
+    .select()
+    .from(users)
+    .where(and(eq(users.email, normalized), sql`${users.passwordHash} IS NOT NULL`))
+    .limit(1);
+  return result.length > 0 ? result[0] : undefined;
+}
+
 // ─── Contributions ────────────────────────────────────────────────────────────
 export async function createContribution(data: InsertContribution) {
   const db = await getDb();

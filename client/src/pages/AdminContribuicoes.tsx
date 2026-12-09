@@ -18,6 +18,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Separator } from "@/components/ui/separator";
 import { trpc } from "@/lib/trpc";
 import { toast } from "sonner";
+import { AdminLogin } from "@/components/AdminLogin";
 import { useAuth } from "@/_core/hooks/useAuth";
 import { getLoginUrl } from "@/const";
 
@@ -107,18 +108,7 @@ function AdminLayout({ children, title }: { children: React.ReactNode; title: st
     </div>
   );
 
-  if (!isAuthenticated) return (
-    <div className="min-h-screen flex items-center justify-center bg-slate-50">
-      <div className="text-center max-w-sm">
-        <div className="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
-          <Users className="w-6 h-6 text-primary" />
-        </div>
-        <h1 className="text-xl font-bold mb-2">Acesso Restrito</h1>
-        <p className="text-muted-foreground text-sm mb-6">Faça login para acessar o painel administrativo.</p>
-        <a href={getLoginUrl()}><Button className="bg-primary text-white">Fazer Login</Button></a>
-      </div>
-    </div>
-  );
+  if (!isAuthenticated) return <AdminLogin />;
 
   if (user?.role !== "admin") return (
     <div className="min-h-screen flex items-center justify-center bg-slate-50">

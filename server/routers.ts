@@ -1,7 +1,10 @@
 import { TRPCError } from "@trpc/server";
+import bcrypt from "bcryptjs";
 import { nanoid } from "nanoid";
 import { z } from "zod";
 import { storagePut } from "./storage";
+import { sdk } from "./_core/sdk";
+import { getUserByEmailWithPassword } from "./db";
 import {
   createAttachment,
   createCase,
@@ -38,7 +41,7 @@ import {
 } from "./db";
 import { notifyOwner } from "./_core/notification";
 import { sendContributionNotification, sendContributorConfirmation } from "./email";
-import { COOKIE_NAME } from "@shared/const";
+import { COOKIE_NAME, ONE_YEAR_MS } from "@shared/const";
 import { getSessionCookieOptions } from "./_core/cookies";
 import { systemRouter } from "./_core/systemRouter";
 import { protectedProcedure, publicProcedure, router } from "./_core/trpc";
@@ -490,6 +493,36 @@ export const appRouter = router({
   system: systemRouter,
   auth: router({
     me: publicProcedure.query((opts) => opts.ctx.user),
+    // Login local por e-mail + senha (contas criadas via `pnpm admin:create`).
+    login: publicProcedure
+      .input(
+        z.object({
+          email: z.string().email(),
+          password: z.string().min(1),
+        })
+      )
+      .mutation(async ({ ctx, input }) => {
+        const email = input.email.trim().toLowerCase();
+        const user = await getUserByEmailWithPassword(email);
+        const invalid = new TRPCError({
+          code: "UNAUTHORIZED",
+          message: "E-mail ou senha inválidos.",
+        });
+        if (!user || !user.passwordHash) throw invalid;
+
+        const ok = await bcrypt.compare(input.password, user.passwordHash);
+        if (!ok) throw invalid;
+
+        const token = await sdk.createSessionToken(user.openId, {
+          name: user.name ?? "",
+          expiresInMs: ONE_YEAR_MS,
+        });
+        const cookieOptions = getSessionCookieOptions(ctx.req);
+        ctx.res.cookie(COOKIE_NAME, token, { ...cookieOptions, maxAge: ONE_YEAR_MS });
+
+        const { passwordHash: _omit, ...safeUser } = user;
+        return { success: true, user: safeUser };
+      }),
     logout: publicProcedure.mutation(({ ctx }) => {
       const cookieOptions = getSessionCookieOptions(ctx.req);
       ctx.res.clearCookie(COOKIE_NAME, { ...cookieOptions, maxAge: -1 });
