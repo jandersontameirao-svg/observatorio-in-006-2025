@@ -16,6 +16,7 @@ export function AdminLogin() {
   const [password, setPassword] = useState("");
   const [error, setError] = useState<string | null>(null);
   const utils = trpc.useUtils();
+  const manusLoginUrl = getLoginUrl();
 
   const loginMutation = trpc.auth.login.useMutation({
     onSuccess: async () => {
@@ -87,14 +88,16 @@ export function AdminLogin() {
           </Button>
         </form>
 
-        <div className="text-center mt-5">
-          <a
-            href={getLoginUrl()}
-            className="text-xs text-muted-foreground hover:text-primary underline underline-offset-2"
-          >
-            Ou entrar com a conta Manus
-          </a>
-        </div>
+        {manusLoginUrl && (
+          <div className="text-center mt-5">
+            <a
+              href={manusLoginUrl}
+              className="text-xs text-muted-foreground hover:text-primary underline underline-offset-2"
+            >
+              Ou entrar com a conta Manus
+            </a>
+          </div>
+        )}
       </div>
     </div>
   );
